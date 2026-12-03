@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Канальные кондиционеры и фанкойлы для коммерческих и частных объектов. Подбор оборудования ILMA под ваш проект.">
+  <title>Канальные кондиционеры и фанкойлы — ILMA</title>
+  <style>
+    :root {
+      --ilma-ink: #132435;
+      --ilma-ink-dark: #0c1824;
+      --ilma-blue: #487fb8;
+      --ilma-blue-light: #9bc8ee;
+      --ilma-blue-pale: #e6f1fb;
+      --ilma-bg: #f3f8fd;
+      --ilma-text: #545454;
+      --ilma-muted: #687887;
+      --ilma-line: #dce8f2;
+      --ilma-white: #fff;
+      --ilma-radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ilma-ink);
+      background: var(--ilma-white);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .ilma-page { overflow: hidden; }
+    .ilma-container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .ilma-header { padding: 18px 0; border-bottom: 1px solid #edf2f6; }
+    .ilma-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .ilma-logo { display: block; width: 104px; height: auto; flex: 0 0 auto; }
+    .ilma-logo img { display: block; width: 100%; height: auto; }
+    .ilma-phone-copy { display: inline-flex; align-items: center; gap: 10px; padding: 10px 0; border: 0; background: transparent; color: var(--ilma-ink); font: inherit; font-size: 18px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .ilma-phone-copy:hover { color: var(--ilma-blue); }
+    .ilma-phone-copy:focus-visible { outline: 2px solid var(--ilma-blue); outline-offset: 4px; border-radius: 4px; }
+    .ilma-phone-wrap { position: relative; display: inline-flex; }
+    .ilma-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .ilma-copy-toast { position: absolute; z-index: 20; top: calc(100% + 5px); left: 50%; right: auto; display: inline-flex; align-items: center; gap: 8px; width: max-content; padding: 9px 13px; border: 1px solid #e1e5e9; border-radius: 8px; background: #fff; color: #263238; box-shadow: 0 4px 14px rgba(19,36,53,.14); font-size: 13px; font-weight: 600; transform: translateX(-50%); }
+    .ilma-copy-toast::before { content: "✓"; display: grid; width: 18px; height: 18px; place-items: center; border-radius: 50%; background: #2e9d62; color: #fff; font-size: 12px; }
+    .ilma-copy-toast.is-error::before { content: "!"; background: #c24a4a; }
+    .ilma-copy-toast[hidden] { display: none; }
+
+    .ilma-hero { padding: 76px 0 84px; background: var(--ilma-bg); }
+    .ilma-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; }
+    .ilma-kicker { margin: 0 0 18px; color: var(--ilma-blue); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .ilma-hero h1 { max-width: 650px; margin: 0; font-size: clamp(38px, 5vw, 58px); line-height: 1.08; letter-spacing: -.04em; }
+    .ilma-lead { max-width: 520px; margin: 22px 0 30px; color: var(--ilma-text); font-size: 18px; line-height: 1.65; }
+    .ilma-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .ilma-button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; padding: 0 23px; border: 1px solid var(--ilma-blue); border-radius: 8px; background: var(--ilma-blue); color: var(--ilma-white); font-size: 15px; font-weight: 700; transition: background .2s, transform .2s; }
+    .ilma-button:hover { transform: translateY(-2px); background: var(--ilma-ink); border-color: var(--ilma-ink); }
+    .ilma-button--light { background: transparent; color: var(--ilma-ink); border-color: #b7c8d8; }
+    .ilma-button--light:hover { color: var(--ilma-white); }
+    .ilma-note { margin: 16px 0 0; color: var(--ilma-muted); font-size: 12px; }
+
+    .ilma-visual { position: relative; min-height: 390px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(145deg, #dcecf9, #b4d6f2); overflow: hidden; }
+    .ilma-visual::before, .ilma-visual::after { position: absolute; content: ""; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; }
+    .ilma-visual::before { width: 390px; height: 390px; }
+    .ilma-visual::after { width: 285px; height: 285px; }
+    .ilma-unit { position: relative; z-index: 1; width: min(78%, 390px); padding: 24px 24px 30px; border: 1px solid #d5e0e9; border-radius: 12px; background: linear-gradient(180deg, #fff, #edf3f7); box-shadow: 0 28px 55px rgba(19,36,53,.17); }
+    .ilma-unit-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 19px; color: #8d9ba7; font-size: 10px; letter-spacing: .14em; }
+    .ilma-unit-slot { height: 72px; border: 1px solid #d9e2e8; border-radius: 5px; background: repeating-linear-gradient(180deg, #f8fafc 0 5px, #dce5eb 6px 7px, #f8fafc 8px 12px); box-shadow: inset 0 3px 8px rgba(19,36,53,.06); }
+    .ilma-unit-line { width: 36%; height: 5px; margin: 22px auto 0; border-radius: 6px; background: #d2dce4; }
+    .ilma-visual-label { position: absolute; z-index: 2; right: 18px; bottom: 18px; padding: 11px 14px; border: 1px solid rgba(255,255,255,.7); border-radius: 9px; background: rgba(255,255,255,.78); color: var(--ilma-ink); font-size: 12px; font-weight: 700; backdrop-filter: blur(8px); }
+
+    .ilma-section { padding: 84px 0; }
+    .ilma-section--soft { background: #e6f1fb; }
+    #calculator { background: #fff; border-top: 1px solid #e1edf6; }
+    .ilma-section-head { max-width: 680px; margin-bottom: 36px; }
+    .ilma-section h2 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; letter-spacing: -.03em; }
+    .ilma-section-intro { margin: 14px 0 0; color: var(--ilma-text); font-size: 16px; line-height: 1.65; }
+    .ilma-products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .ilma-card { padding: 30px; border: 1px solid var(--ilma-line); border-radius: var(--ilma-radius); background: var(--ilma-white); }
+    .ilma-card-tag { display: inline-block; margin-bottom: 22px; padding: 8px 11px; border-radius: 100px; background: var(--ilma-blue-pale); color: var(--ilma-blue); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .ilma-card h3 { margin: 0 0 12px; font-size: 23px; }
+    .ilma-card p { margin: 0; color: var(--ilma-text); font-size: 15px; line-height: 1.65; }
+    .ilma-card ul { display: grid; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; color: var(--ilma-ink); font-size: 14px; }
+    .ilma-card li { display: flex; gap: 10px; align-items: flex-start; }
+    .ilma-card li::before { content: "✓"; color: var(--ilma-blue); font-weight: 700; }
+
+    .ilma-quiz { display: grid; grid-template-columns: 1fr .8fr; gap: 40px; align-items: start; }
+    .ilma-quiz-card { padding: 34px; border: 1px solid #d3e4f2; border-radius: 20px; background: #fff; box-shadow: 0 18px 45px rgba(19,36,53,.09); }
+    .ilma-quiz-card label { display: block; margin: 0 0 9px; color: var(--ilma-ink); font-size: 14px; font-weight: 700; }
+    .ilma-quiz-card select, .ilma-quiz-card input { width: 100%; min-height: 50px; margin-bottom: 20px; padding: 0 13px; border: 1px solid #c9d7e3; border-radius: 8px; background: #fff; color: var(--ilma-ink); font: inherit; }
+    .ilma-quiz-card select:focus, .ilma-quiz-card input:focus { outline: 2px solid var(--ilma-blue-light); outline-offset: 1px; }
+    .ilma-quiz-step[hidden], .ilma-quiz-result[hidden] { display: none; }
+    .ilma-quiz-progress { display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--ilma-muted); font-size: 13px; font-weight: 700; }
+    .ilma-quiz-progress-track { height: 8px; margin-bottom: 28px; border-radius: 8px; background: var(--ilma-blue-pale); overflow: hidden; }
+    .ilma-quiz-progress-bar { width: 14.28%; height: 100%; border-radius: inherit; background: var(--ilma-blue); transition: width .2s ease; }
+    .ilma-quiz-step-title { min-height: 58px; margin: 0 0 22px; font-size: 23px; line-height: 1.35; }
+    .ilma-quiz-actions { display: flex; justify-content: space-between; gap: 12px; }
+    .ilma-quiz-actions .ilma-button { flex: 1; }
+    .ilma-quiz-back { min-height: 52px; padding: 0 18px; border: 1px solid #b7c8d8; border-radius: 8px; background: transparent; color: var(--ilma-ink); font: inherit; font-weight: 700; cursor: pointer; }
+    .ilma-quiz-hint { margin: -10px 0 20px; color: var(--ilma-muted); font-size: 12px; line-height: 1.5; }
+    .ilma-quiz-result { min-height: 92px; margin-top: 18px; padding: 22px; border: 1px solid #cde1f1; border-radius: 14px; background: #f3f8fd; color: var(--ilma-ink); font-size: 14px; line-height: 1.55; }
+    .ilma-quiz-result strong { display: block; margin-bottom: 4px; font-size: 20px; }
+    .ilma-quiz-summary { margin: 16px 0; padding-left: 18px; color: var(--ilma-text); font-size: 13px; line-height: 1.8; }
+    .ilma-result-link { display: inline-block; margin-top: 10px; color: var(--ilma-blue); font-weight: 700; }
+    .ilma-quiz-aside { padding: 22px 0; }
+    .ilma-quiz-aside h3 { margin: 0 0 12px; font-size: 20px; }
+    .ilma-quiz-aside p { margin: 0 0 14px; color: var(--ilma-text); font-size: 14px; line-height: 1.7; }
+    .ilma-quiz-disclaimer { color: var(--ilma-muted) !important; font-size: 12px !important; }
+
+    .ilma-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .ilma-benefit { padding-top: 20px; border-top: 2px solid var(--ilma-blue-light); }
+    .ilma-benefit-number { color: var(--ilma-blue); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+    .ilma-benefit h3 { margin: 14px 0 9px; font-size: 18px; }
+    .ilma-benefit p { margin: 0; color: var(--ilma-text); font-size: 14px; line-height: 1.65; }
+
+    .ilma-cta { padding: 64px 0; background: var(--ilma-ink); color: var(--ilma-white); }
+    .ilma-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .ilma-cta h2 { max-width: 650px; margin: 0; font-size: clamp(29px, 4vw, 40px); line-height: 1.2; }
+    .ilma-cta p { max-width: 580px; margin: 14px 0 0; color: #c1d0dd; font-size: 15px; line-height: 1.6; }
+    .ilma-cta .ilma-button { flex: 0 0 auto; border-color: var(--ilma-blue-light); background: var(--ilma-blue-light); color: var(--ilma-ink); }
+    .ilma-cta .ilma-button:hover { border-color: var(--ilma-white); background: var(--ilma-white); }
+    .ilma-footer { padding: 22px 0; background: var(--ilma-ink-dark); color: #b8c5d0; font-size: 12px; }
+    .ilma-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .ilma-footer-logo { display: block; width: 54px; height: auto; }
+    .ilma-footer-logo img { display: block; width: 100%; height: auto; filter: brightness(0) invert(1); }
+
+    @media (max-width: 760px) {
+      .ilma-container { width: min(100% - 32px, 560px); }
+      .ilma-header { padding: 10px 0; }
+      .ilma-header-inner { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+      .ilma-logo { grid-column: 1; grid-row: 1; width: 84px; }
+      .ilma-phone-wrap { grid-column: 2; grid-row: 1; justify-self: end; }
+      .ilma-phone-copy { font-size: 15px; }
+      .ilma-header-inner > .ilma-button { grid-column: 1 / -1; grid-row: 2; width: 100%; min-height: 46px; }
+      .ilma-hero { padding: 52px 0 58px; }
+      .ilma-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .ilma-hero h1 { font-size: clamp(36px, 10vw, 48px); }
+      .ilma-lead { font-size: 16px; }
+      .ilma-visual { min-height: 290px; }
+      .ilma-section { padding: 62px 0; }
+      .ilma-products, .ilma-benefits { grid-template-columns: 1fr; }
+      .ilma-quiz { grid-template-columns: 1fr; gap: 12px; }
+      .ilma-card { padding: 24px; }
+      .ilma-quiz-card { padding: 22px; }
+      .ilma-cta-inner { align-items: flex-start; flex-direction: column; }
+      .ilma-footer-inner { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ilma-page">
+    <header class="ilma-header">
+      <div class="ilma-container ilma-header-inner">
+        <a class="ilma-logo" href="#top" aria-label="ILMA — на главную"><img src="images/ilma_logo_txt_v.svg" alt="ILMA"></a>
+        <div class="ilma-phone-wrap">
+          <button class="ilma-phone-copy" id="ilma-phone-copy" type="button" data-phone="+7 (499) 495-49-15" title="Нажмите, чтобы скопировать номер" aria-label="Скопировать номер +7 (499) 495-49-15">
+            <span>+7 (499) 495-49-15</span>
+          </button>
+          <span class="ilma-copy-toast" id="ilma-copy-toast" role="status" aria-live="polite" hidden></span>
+          <span class="ilma-sr-only" id="ilma-copy-feedback" role="status" aria-live="polite"></span>
+        </div>
+        <a class="ilma-button" href="#calculator">Рассчитать стоимость&nbsp; →</a>
+      </div>
+    </header>
+    <main id="top">
+      <section class="ilma-hero">
+        <div class="ilma-container ilma-hero-grid">
+          <div>
+            <p class="ilma-kicker">Климатические решения ILMA</p>
+            <h1>Комфортный климат начинается с точного подбора</h1>
+            <p class="ilma-lead">Монтаж канальных кондиционеров и фанкойлов для жилых комплексов, офисов и частных объектов. Поможем подобрать оборудование под ваш проект.</p>
+            <div class="ilma-actions">
+              <a class="ilma-button" href="#calculator">Рассчитать стоимость</a>
+              <a class="ilma-button ilma-button--light" href="#products">Выбрать оборудование</a>
+            </div>
+            <p class="ilma-note">Подбор по параметрам помещения и требованиям проекта</p>
+          </div>
+          <div class="ilma-visual" aria-hidden="true">
+            <div class="ilma-unit">
+              <div class="ilma-unit-top"><span>ILMA</span><span>CLIMATE SYSTEM</span></div>
+              <div class="ilma-unit-slot"></div>
+              <div class="ilma-unit-line"></div>
+            </div>
+            <div class="ilma-visual-label">Скрытый монтаж · комфортная подача воздуха</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ilma-section" id="products">
+        <div class="ilma-container">
+          <div class="ilma-section-head">
+            <p class="ilma-kicker">Оборудование</p>
+            <h2>Два решения для разных задач</h2>
+            <p class="ilma-section-intro">Подскажем, какая система подойдёт вашему объекту, и поможем сформировать спецификацию.</p>
+          </div>
+          <div class="ilma-products">
+            <article class="ilma-card">
+              <span class="ilma-card-tag">Канальные системы</span>
+              <h3>Канальные кондиционеры</h3>
+              <p>Охлаждение и обогрев с распределением воздуха через воздуховоды. Внутренний блок скрывается за потолком.</p>
+              <ul>
+                <li>Для нескольких помещений и открытых пространств</li>
+                <li>Аккуратный интерьер без настенных блоков</li>
+                <li>Подбор с учётом планировки и воздухообмена</li>
+              </ul>
+            </article>
+            <article class="ilma-card">
+              <span class="ilma-card-tag">Водяные системы</span>
+              <h3>Фанкойлы</h3>
+              <p>Локальное охлаждение и обогрев помещений в составе системы с чиллером или тепловым источником.</p>
+              <ul>
+                <li>Решения для офисов, гостиниц и коммерческих объектов</li>
+                <li>Настенные, кассетные и канальные форматы</li>
+                <li>Выбор конфигурации под требования проекта</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ilma-section ilma-section--soft" id="approach">
+        <div class="ilma-container">
+          <div class="ilma-section-head">
+            <p class="ilma-kicker">Просто и по делу</p>
+            <h2>От задачи до готового подбора</h2>
+          </div>
+          <div class="ilma-benefits">
+            <article class="ilma-benefit">
+              <span class="ilma-benefit-number">01 / ЗАПРОС</span>
+              <h3>Разбираемся в объекте</h3>
+              <p>Уточняем площадь, назначение помещений, стадию проекта и ваши пожелания.</p>
+            </article>
+            <article class="ilma-benefit">
+              <span class="ilma-benefit-number">02 / ПОДБОР</span>
+              <h3>Предлагаем решение</h3>
+              <p>Подбираем тип оборудования и конфигурацию под исходные данные объекта.</p>
+            </article>
+            <article class="ilma-benefit">
+              <span class="ilma-benefit-number">03 / ПРОЕКТ</span>
+              <h3>Готовим следующий шаг</h3>
+              <p>Передаём информацию для обсуждения комплектации и дальнейшей работы.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ilma-section ilma-section--soft" id="calculator">
+        <div class="ilma-container ilma-quiz">
+          <div>
+            <div class="ilma-section-head">
+              <p class="ilma-kicker">Быстрый расчёт</p>
+              <h2>Узнайте примерную стоимость</h2>
+              <p class="ilma-section-intro">Ответьте на несколько вопросов об объекте — подготовим предварительный ориентир по стоимости.</p>
+            </div>
+            <div class="ilma-quiz-card">
+              <div class="ilma-quiz-progress">
+                <span id="ilma-step-count">Вопрос 1 из 7</span>
+                <span>Подбор оборудования</span>
+              </div>
+              <div class="ilma-quiz-progress-track" aria-hidden="true"><div class="ilma-quiz-progress-bar" id="ilma-progress-bar"></div></div>
+              <form id="ilma-quiz-form" novalidate>
+                <div class="ilma-quiz-step" data-step="0">
+                  <h3 class="ilma-quiz-step-title">Какое оборудование подбираем?</h3>
+                  <label for="ilma-system">Тип оборудования</label>
+                  <select id="ilma-system" required>
+                    <option value="duct">Канальный кондиционер</option>
+                    <option value="fancoil">Фанкойл</option>
+                  </select>
+                </div>
+                <div class="ilma-quiz-step" data-step="1" hidden>
+                  <h3 class="ilma-quiz-step-title">Для какого помещения нужно оборудование?</h3>
+                  <label for="ilma-room-type">Тип помещения</label>
+                  <select id="ilma-room-type" required>
+                    <option value="" selected disabled>Выберите тип помещения</option>
+                    <option>Квартира</option><option>Частный дом</option><option>Офис</option>
+                    <option>Магазин</option><option>Гостиница</option><option>Ресторан или кафе</option><option>Другое</option>
+                  </select>
+                </div>
+                <div class="ilma-quiz-step" data-step="2" hidden>
+                  <h3 class="ilma-quiz-step-title">Какая площадь помещений?</h3>
+                  <label for="ilma-area">Общая площадь, м²</label>
+                  <input id="ilma-area" type="number" min="10" max="10000" step="1" placeholder="Например, 120" inputmode="numeric" required>
+                </div>
+                <div class="ilma-quiz-step" data-step="3" hidden>
+                  <h3 class="ilma-quiz-step-title">На каком этапе находится объект?</h3>
+                  <label for="ilma-stage">Стадия ремонта или строительства</label>
+                  <select id="ilma-stage" required>
+                    <option value="" selected disabled>Выберите стадию</option>
+                    <option>Проектирование</option><option>Строительство / черновые работы</option>
+                    <option>Идёт ремонт</option><option>Чистовая отделка</option><option>Ремонт завершён</option><option>Объект эксплуатируется</option>
+                  </select>
+                </div>
+                <div class="ilma-quiz-step" data-step="4" hidden>
+                  <h3 class="ilma-quiz-step-title">Сколько комнат нужно обслуживать?</h3>
+                  <label for="ilma-rooms">Количество комнат или отдельных зон</label>
+                  <input id="ilma-rooms" type="number" min="1" max="500" step="1" placeholder="Например, 5" inputmode="numeric" required>
+                </div>
+                <div class="ilma-quiz-step" data-step="5" hidden>
+                  <h3 class="ilma-quiz-step-title">На объекте уже есть приточная вентиляция?</h3>
+                  <label for="ilma-ventilation">Приточная вентиляция</label>
+                  <select id="ilma-ventilation" required>
+                    <option value="" selected disabled>Выберите ответ</option>
+                    <option>Да, установлена</option><option>Нет</option><option>Планируется</option><option>Не знаю</option>
+                  </select>
+                </div>
+                <div class="ilma-quiz-step" data-step="6" hidden>
+                  <h3 class="ilma-quiz-step-title">Есть предпочтение по бренду?</h3>
+                  <label for="ilma-brand-choice">Предпочтение по бренду</label>
+                  <select id="ilma-brand-choice" required>
+                    <option value="no">Нет, нужна рекомендация</option>
+                    <option value="yes">Да, укажу бренд</option>
+                  </select>
+                  <div id="ilma-brand-wrap" hidden>
+                    <label for="ilma-brand">Какой бренд рассматриваете?</label>
+                    <input id="ilma-brand" type="text" maxlength="80" placeholder="Название бренда">
+                  </div>
+                  <p class="ilma-quiz-hint">Можно оставить поле пустым и обсудить варианты с менеджером.</p>
+                </div>
+                <div class="ilma-quiz-actions">
+                  <button class="ilma-quiz-back" id="ilma-quiz-back" type="button" hidden>← Назад</button>
+                  <button class="ilma-button" id="ilma-quiz-next" type="submit">Далее →</button>
+                </div>
+              </form>
+              <div class="ilma-quiz-result" id="ilma-result" aria-live="polite" hidden></div>
+            </div>
+          </div>
+          <aside class="ilma-quiz-aside">
+            <h3>Как считается сумма</h3>
+            <p>После ответов квиз покажет ориентир по площади и выбранному типу оборудования, а также соберёт параметры объекта в краткую сводку.</p>
+            <p class="ilma-quiz-disclaimer">Ставки в коде демонстрационные — замените их на ваши. Финальная стоимость зависит от планировки, количества зон, стадии работ и проекта. Монтаж не включён.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="ilma-cta" id="request">
+        <div class="ilma-container ilma-cta-inner">
+          <div>
+            <p class="ilma-kicker" style="color: #d8efff">Обсудим ваш объект</p>
+            <h2>Нужен подбор канального кондиционера или фанкойла?</h2>
+            <p>Оставьте заявку — обсудим исходные данные и подскажем, с чего начать.</p>
+          </div>
+          <!-- Замените #form на ID блока формы Tilda, если используете другой якорь. -->
+          <a class="ilma-button" href="#form">Оставить заявку&nbsp; →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ilma-footer">
+      <div class="ilma-container ilma-footer-inner">
+        <a class="ilma-footer-logo" href="#top" aria-label="Наверх"><img src="images/ilma_logo_ilma.svg" alt="ILMA"></a>
+        <span>Канальные кондиционеры и фанкойлы</span>
+      </div>
+    </footer>
+  </div>
+  <script>
+    // ДЕМО-СТАВКИ: замените значения на свои реальные цены за м², в рублях.
+    const ilmaRates = {
+      duct: { min: 8000, max: 16000 },
+      fancoil: { min: 6000, max: 12000 }
+    };
+
+    const ilmaMoney = new Intl.NumberFormat("ru-RU", {
+      style: "currency",
+      currency: "RUB",
+      maximumFractionDigits: 0
+    });
+
+    (function () {
+      const form = document.getElementById("ilma-quiz-form");
+      const steps = Array.from(form.querySelectorAll(".ilma-quiz-step"));
+      const stepCount = document.getElementById("ilma-step-count");
+      const progressBar = document.getElementById("ilma-progress-bar");
+      const backButton = document.getElementById("ilma-quiz-back");
+      const nextButton = document.getElementById("ilma-quiz-next");
+      const result = document.getElementById("ilma-result");
+      const brandChoice = document.getElementById("ilma-brand-choice");
+      const brandWrap = document.getElementById("ilma-brand-wrap");
+      const phoneCopyButton = document.getElementById("ilma-phone-copy");
+      const copyFeedback = document.getElementById("ilma-copy-feedback");
+      const copyToast = document.getElementById("ilma-copy-toast");
+      let activeStep = 0;
+      let quizSummary = "";
+      let copyToastTimer;
+
+      phoneCopyButton.addEventListener("click", async function () {
+        const number = phoneCopyButton.dataset.phone;
+        try {
+          let copied = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(number);
+              copied = true;
+            } catch (error) {
+              copied = false;
+            }
+          }
+          if (!copied) {
+            const helper = document.createElement("textarea");
+            helper.value = number;
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.select();
+            const copied = document.execCommand("copy");
+            helper.remove();
+            if (!copied) throw new Error("Copy failed");
+          }
+          copyToast.classList.remove("is-error");
+          copyFeedback.textContent = "Номер скопирован";
+          phoneCopyButton.title = "Номер скопирован";
+          copyToast.textContent = "Номер скопирован";
+        } catch (error) {
+          copyFeedback.textContent = "Не удалось скопировать номер";
+          phoneCopyButton.title = "Не удалось скопировать номер";
+          copyToast.classList.add("is-error");
+          copyToast.textContent = "Не удалось скопировать номер";
+        }
+        copyToast.hidden = false;
+        window.clearTimeout(copyToastTimer);
+        copyToastTimer = window.setTimeout(function () {
+          copyToast.hidden = true;
+          copyToast.classList.remove("is-error");
+        }, 2200);
+        window.setTimeout(function () {
+          phoneCopyButton.title = "Нажмите, чтобы скопировать номер";
+          copyFeedback.textContent = "";
+        }, 2200);
+      });
+
+      function showStep(index) {
+        activeStep = index;
+        steps.forEach(function (step, stepIndex) { step.hidden = stepIndex !== activeStep; });
+        stepCount.textContent = "Вопрос " + (activeStep + 1) + " из " + steps.length;
+        progressBar.style.width = ((activeStep + 1) / steps.length * 100) + "%";
+        backButton.hidden = activeStep === 0;
+        nextButton.textContent = activeStep === steps.length - 1 ? "Получить расчёт →" : "Далее →";
+      }
+
+      function answer(id) {
+        const field = document.getElementById(id);
+        return field.options ? field.options[field.selectedIndex].text : field.value.trim();
+      }
+
+      function escapeHtml(value) {
+        return value.replace(/[&<>"']/g, function (char) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[char];
+        });
+      }
+
+      brandChoice.addEventListener("change", function () {
+        brandWrap.hidden = brandChoice.value !== "yes";
+      });
+
+      backButton.addEventListener("click", function () { showStep(Math.max(0, activeStep - 1)); });
+
+      result.addEventListener("click", function (event) {
+        if (event.target.id !== "ilma-send-quiz") return;
+        sessionStorage.setItem("ilmaQuizAnswers", quizSummary);
+        const tildaField = document.querySelector('[name="QuizAnswers"]');
+        if (tildaField) {
+          tildaField.value = quizSummary;
+          tildaField.dispatchEvent(new Event("input", { bubbles: true }));
+          tildaField.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const currentFields = Array.from(steps[activeStep].querySelectorAll("select, input"));
+        const invalidField = currentFields.find(function (field) { return !field.checkValidity(); });
+        if (invalidField) {
+          invalidField.reportValidity();
+          return;
+        }
+
+        if (activeStep < steps.length - 1) {
+          showStep(activeStep + 1);
+          return;
+        }
+
+        const area = Number(document.getElementById("ilma-area").value);
+        const roomCount = Number(document.getElementById("ilma-rooms").value);
+        if (area < 10 || area > 10000 || roomCount < 1 || roomCount > 500) {
+          document.getElementById(area < 10 || area > 10000 ? "ilma-area" : "ilma-rooms").reportValidity();
+          return;
+        }
+
+        const system = document.getElementById("ilma-system").value;
+        const systemName = answer("ilma-system");
+        const estimate = ilmaRates[system];
+        const low = area * estimate.min;
+        const high = area * estimate.max;
+        const brand = brandChoice.value === "yes" ? (document.getElementById("ilma-brand").value.trim() || "уточнит менеджер") : "не принципиально";
+        const summary = [
+          "Тип оборудования: " + systemName,
+          "Тип помещения: " + answer("ilma-room-type"),
+          "Площадь: " + area + " м²",
+          "Стадия: " + answer("ilma-stage"),
+          "Комнат / зон: " + roomCount,
+          "Приточная вентиляция: " + answer("ilma-ventilation"),
+          "Бренд: " + brand
+        ];
+        quizSummary = summary.join("; ");
+
+        form.hidden = true;
+        result.hidden = false;
+        result.innerHTML = "<strong>Ориентир: " + ilmaMoney.format(low) + "–" + ilmaMoney.format(high) + "</strong><div>Демонстрационная оценка оборудования. Точную стоимость рассчитает специалист.</div><ul class=\"ilma-quiz-summary\">" + summary.map(function (item) { return "<li>" + escapeHtml(item) + "</li>"; }).join("") + "</ul><a class=\"ilma-result-link\" id=\"ilma-send-quiz\" href=\"#form\">Отправить параметры и запросить точный расчёт →</a>";
+      });
+    })();
+  </script>
+</body>
+</html>
